@@ -7,15 +7,25 @@
 </head>
 <body style="text-align:center;background:white;color:black">
 <h2>বিজ্ঞাপন দেখে আয়</h2>
-<h3>পয়েন্ট: <span id="p">0</span></h3>
+<h3>পয়েন্ট: <span id="p">...</span></h3>
 <button id="b" style="font-size:20px;padding:15px">বিজ্ঞাপন দেখুন</button>
 <script>
-let points = 0;
+const API = "https://adbot.bdislam750.workers.dev";
+async function call(path) {
+  try {
+    const r = await fetch(API + path, { method: "POST", body: Telegram.WebApp.initData });
+    if (!r.ok) throw 0;
+    p.textContent = (await r.json()).points;
+  } catch (e) {
+    p.textContent = "সমস্যা হয়েছে";
+  }
+}
+call("/me");
 b.onclick = () => {
   b.disabled = true;
   b.textContent = "অপেক্ষা করুন...";
-  setTimeout(() => {
-    p.textContent = ++points;
+  setTimeout(async () => {
+    await call("/ad");
     b.disabled = false;
     b.textContent = "বিজ্ঞাপন দেখুন";
   }, 5000);
